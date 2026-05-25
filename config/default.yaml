@@ -1,0 +1,50 @@
+# MARO Default Configuration
+# Used by `python -m maro --config config/default.yaml`
+
+server:
+  host: "localhost"
+  port: 8765
+  task_generation_interval: 5.0  # seconds between new tasks
+
+workers:
+  count: 3  # number of simulated workers to spawn
+  report_interval: 1.0  # seconds between status reports
+
+  # Device profile ranges for random generation
+  device_profiles:
+    cpu_cores: [2, 8]
+    cpu_freq_ghz: [1.5, 3.0]
+    ram_gb: [4, 8, 12, 16]
+    thermal_capacity: [0.5, 1.5]
+    initial_token_balance: [50.0, 150.0]
+
+scheduler:
+  weights:
+    token: 0.3
+    cpu: 0.25
+    thermal: 0.25
+    capability: 0.2
+  temperature_threshold: 85.0
+  temperature_danger: 95.0
+
+tokens:
+  task_success:
+    min: 10.0
+    max: 50.0
+    speed_bonus: 5.0
+  task_timeout: -20.0
+  temperature_over_threshold: -5.0
+  temperature_over_danger: -20.0
+  high_cpu_sustained: -2.0
+  cool_reward: +5.0
+  idle_reward: +1.0
+
+thermal:
+  ambient_temp: 25.0
+  power_factor: 0.5
+  cooling_coefficient: 0.05
+  anomaly_probability: 0.05
+
+dashboard:
+  refresh_rate: 1.0  # seconds
+  max_events_displayed: 5
